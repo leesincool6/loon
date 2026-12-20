@@ -1,19 +1,26 @@
 [Name]
-# 农行等银行防检测与直连优化插件
+# 银行保险防检测与直连优化插件
 [Author]
 # Assistant
 [Description]
-# 解决 Loon 环境下中国农业银行等国内银行 App 提示网络环境存在安全风险、环境异常等问题。
+# 解决 Loon 环境下中国农业银行、平安好车主等国内银行保险 App 提示网络环境存在安全风险、环境异常、无法登录等问题。
 
 [General]
-skip-proxy = *.abchina.com, *.abchina.com.cn, *.95599.cn, *.95516.com, *.unionpay.com, *.unionpaysecure.com
-real-ip = *.abchina.com, *.abchina.com.cn, *.95599.cn, *.95516.com, *.unionpay.com, *.unionpaysecure.com
+skip-proxy = *.abchina.com, *.abchina.com.cn, *.95599.cn, *.95516.com, *.unionpay.com, *.unionpaysecure.com, *.pingan.com.cn, *.pingan.com, *.pingan.com.hk
+real-ip = *.abchina.com, *.abchina.com.cn, *.95599.cn, *.95516.com, *.unionpay.com, *.unionpaysecure.com, *.pingan.com.cn, *.pingan.com, *.pingan.com.hk
 
 [Rule]
+### 中国农业银行
 DOMAIN-SUFFIX, abchina.com, DIRECT
 DOMAIN-SUFFIX, abchina.com.cn, DIRECT
 DOMAIN-SUFFIX, 95599.cn, DIRECT
 
+### 平安好车主
+DOMAIN-SUFFIX, pingan.com.cn, DIRECT
+DOMAIN-SUFFIX, pingan.com, DIRECT
+DOMAIN-SUFFIX, pingan.com.hk, DIRECT
+DOMAIN-KEYWORD, pingan, DIRECT
+
 [MITM]
 # 显式将核心网关和 CDN 排除在 MitM 解密和拦截之外
-hostname = -*.abchina.com, -*.abchina.com.cn, -*.95599.cn, -mobilepaas.abchina.com.cn, -*.cdn-static.abchina.com.cn
+hostname = -*.abchina.com, -*.abchina.com.cn, -*.95599.cn, -mobilepaas.abchina.com.cn, -*.cdn-static.abchina.com.cn, -*.pingan.com.cn, -*.pingan.com, -*.pingan.com.hk
