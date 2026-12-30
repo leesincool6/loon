@@ -1,0 +1,13 @@
+# NAME: Muse (Meta AI)
+# > Muse 核心域名
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-KEYWORD,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaai.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+
+# > Muse iOS App 鉴权与区域检测接口 (关键！必须与 Muse 走同一个美/日/新节点)
+DOMAIN,graph.facebook.com
+DOMAIN,b-graph.facebook.com
+DOMAIN,edge-mqtt.facebook.com
+DOMAIN-SUFFIX,accountkit.com
