@@ -1,0 +1,21 @@
+#!name=MOA 版本伪装（自用优化版）
+#!desc=将 MOA 请求头 moa3versioncode 与 User-Agent 中的版本号改为 3.3.74，用于验证服务端是否据此判定强制升级。build=1210-2207
+#!author=Chief
+
+[Script]
+# ── 主线：jsDelivr（实测首字节 1.3~1.7s，国内连通性最好）────────────
+# 改完 moa-spoof.js 后，记得执行一次 purge，否则最长要等 12 小时：
+#   curl https://purge.jsdelivr.net/gh/leesincool6/loon@main/moa/moa-spoof.js
+http-request ^https?://sc\.moazq\.chinamobile\.com/moa5/api/interface/v1/api/(isNotUpgrade|getNewestVersion) script-path=https://fastly.jsdelivr.net/gh/leesincool6/loon@main/moa/moa-spoof.js?v=1210-2207, requires-body=false, timeout=10, tag=MOA版本伪装
+
+# ── 备用：GitHub raw 直连（和同事的 gist 同一批 IP，仅作备份）────────
+#http-request ^https?://sc\.moazq\.chinamobile\.com/moa5/api/interface/v1/api/(isNotUpgrade|getNewestVersion) script-path=https://raw.githubusercontent.com/leesincool6/loon/refs/heads/main/moa/moa-spoof.js?v=1210-2207, requires-body=false, timeout=10, tag=MOA版本伪装
+
+# ── 备用：钉死 commit，永不漂移（长期稳定版用，改代码时手动换 sha）────
+#http-request ^https?://sc\.moazq\.chinamobile\.com/moa5/api/interface/v1/api/(isNotUpgrade|getNewestVersion) script-path=https://fastly.jsdelivr.net/gh/leesincool6/loon@<commit-sha>/moa/moa-spoof.js, requires-body=false, timeout=10, tag=MOA版本伪装
+
+[MITM]
+hostname = %APPEND% sc.moazq.chinamobile.com
+# 需要覆盖其他省份子域名时，把上面一行注释掉，改用下面一行；
+# 同时必须把 [Script] 段正则里的 sc\. 改成 [a-z]+\. —— 两处要一起改，否则脚本不会触发。
+#hostname = %APPEND% *.moazq.chinamobile.com
