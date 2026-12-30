@@ -1,0 +1,11 @@
+#!name=捷停车
+#!desc=每日签到 / 浏览找优惠 / 浏览车位优选。首次使用：启用插件后用微信打开「捷停车」小程序，自动保存登录态（约30天），每天08:30自动执行。
+#!author=leesincool6
+#!homepage=https://github.com/leesincool6/loon
+
+[Script]
+http-response ^https?:\/\/www\.jslife\.com\.cn\/wxhttp\/ script-path=https://raw.githubusercontent.com/leesincool6/loon/main/jtc.js, requires-body=true, timeout=20, tag=捷停车抓token
+cron "30 8 * * *" script-path=https://raw.githubusercontent.com/leesincool6/loon/main/jtc.js, timeout=120, tag=捷停车签到
+
+[MITM]
+hostname = www.jslife.com.cn
