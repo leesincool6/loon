@@ -1,9 +1,9 @@
 #!name=广告拦截&净化合集自用fork
-#!desc=(自用fork:排除snssdk/amemv MitM+temai REJECT,抖音/抖省省订单不误伤,上游fmz200) (支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释
+#!desc=(支持约730款APP/小程序)针对部分APP和小程序广告进行拦截，某些APP要清除缓存或者重新安装拦截广告才会生效！规则明细可以查看本插件的注释
 #!author=奶思[https://github.com/fmz200]
 #!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/AdblockPlus.png
 #!homepage=https://github.com/fmz200/wool_scripts
-#!raw-url=https://raw.githubusercontent.com/leesincool6/loon/main/ads/blockads.plugin
+#!raw-url=https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/blockAds.plugin
 #!tg-channel=https://t.me/inaisi
 #!category=奶思的模块
 #!tag=去广告, fmz200, 奶思
@@ -4286,7 +4286,7 @@ DOMAIN-SUFFIX, tosv.byted.org, REJECT
 DOMAIN-SUFFIX, tosv.boe.byted.org, REJECT
 DOMAIN-SUFFIX, extlog.snssdk.com, REJECT
 DOMAIN-SUFFIX, sdfp.snssdk.com, REJECT
-# fork排除(抖音电商): DOMAIN-SUFFIX, temai.snssdk.com, REJECT
+#DOMAIN-SUFFIX, temai.snssdk.com, REJECT
 DOMAIN-SUFFIX, xlog.snssdk.com, REJECT
 DOMAIN-SUFFIX, ad.toutiao.com, REJECT
 DOMAIN-SUFFIX, dm.toutiao.com, REJECT
